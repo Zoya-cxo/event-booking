@@ -1,0 +1,8 @@
+[run]
+source = .
+omit =
+    .venv/*
+    manage.py
+    */migrations/*
+    */test_*.py
+    conftest.py
