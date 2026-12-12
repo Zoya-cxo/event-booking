@@ -19,8 +19,8 @@ class EventListCreateView(generics.ListCreateAPIView):
         return Event.objects.filter(starts_at__gt=timezone.now()).order_by("starts_at")
 
 
-class EventDetailView(generics.RetrieveAPIView):
-    """GET /api/events/<id>: one event."""
+class EventDetailView(generics.RetrieveUpdateDestroyAPIView):
+    """GET /api/events/<id>: one event. PUT and DELETE are admin only."""
 
     queryset = Event.objects.all()
     serializer_class = EventSerializer
