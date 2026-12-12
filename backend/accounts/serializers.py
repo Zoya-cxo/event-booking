@@ -44,3 +44,12 @@ class LoginSerializer(TokenObtainPairSerializer):
     def validate(self, attrs):
         attrs[self.username_field] = attrs[self.username_field].strip().lower()
         return super().validate(attrs)
+
+
+class CurrentUserSerializer(serializers.ModelSerializer):
+    """The logged-in user's own details. Read-only, never includes the password."""
+
+    class Meta:
+        model = User
+        fields = ["id", "email", "is_staff"]
+        read_only_fields = fields
