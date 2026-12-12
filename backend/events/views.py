@@ -2,12 +2,14 @@
 
 from django.db.models import ProtectedError
 from django.utils import timezone
+from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import generics, permissions
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from config.exceptions import Conflict
 
+from .filters import EventFilter
 from .models import Event
 from .permissions import IsAdminOrReadOnly
 from .serializers import AddSeatsSerializer, EventSerializer
@@ -53,3 +55,16 @@ class AddSeatsView(APIView):
         event = add_seats(pk, body.validated_data["seats"])
 
         return Response(EventSerializer(event).data)
+
+
+class EventSearchView(generics.ListAPIView):
+    """GET /api/events/search: upcoming events narrowed by optional filters."""
+
+    serializer_class = EventSerializer
+    permission_classes = [IsAdminOrReadOnly]
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = EventFilter
+
+    def get_queryset(self):
+        # Same rule as the plain list: an event that has started is hidden.
+        return Event.objects.filter(starts_at__gt=timezone.now()).order_by("starts_at")
