@@ -26,3 +26,18 @@ class BookingSerializer(serializers.ModelSerializer):
             "booked_at",
         ]
         read_only_fields = fields
+
+
+class MyBookingSerializer(BookingSerializer):
+    """A booking with the event details the My Bookings page shows."""
+
+    event_name = serializers.CharField(source="event.name", read_only=True)
+    event_venue = serializers.CharField(source="event.venue", read_only=True)
+    event_starts_at = serializers.DateTimeField(source="event.starts_at", read_only=True)
+
+    class Meta(BookingSerializer.Meta):
+        fields = BookingSerializer.Meta.fields + [
+            "event_name",
+            "event_venue",
+            "event_starts_at",
+        ]

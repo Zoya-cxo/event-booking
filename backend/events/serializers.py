@@ -48,3 +48,9 @@ class EventSerializer(serializers.ModelSerializer):
         if clashes.exists():
             raise Conflict("An event with this code already exists.")
         return code
+
+
+class AddSeatsSerializer(serializers.Serializer):
+    """The body of an add-seats request: a whole number from 1 to 1,000,000."""
+
+    seats = serializers.IntegerField(min_value=1, max_value=1_000_000)

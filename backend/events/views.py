@@ -1,11 +1,17 @@
 """Views for the events API."""
 
+from django.db.models import ProtectedError
 from django.utils import timezone
-from rest_framework import generics
+from rest_framework import generics, permissions
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from config.exceptions import Conflict
 
 from .models import Event
 from .permissions import IsAdminOrReadOnly
-from .serializers import EventSerializer
+from .serializers import AddSeatsSerializer, EventSerializer
+from .services import add_seats
 
 
 class EventListCreateView(generics.ListCreateAPIView):
@@ -25,3 +31,25 @@ class EventDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Event.objects.all()
     serializer_class = EventSerializer
     permission_classes = [IsAdminOrReadOnly]
+
+    def perform_destroy(self, instance):
+        # Bookings, even cancelled ones, are history, so the database refuses
+        # to delete an event that has any. That refusal is a 409.
+        try:
+            instance.delete()
+        except ProtectedError:
+            raise Conflict("This event has bookings and cannot be deleted.")
+
+
+class AddSeatsView(APIView):
+    """POST /api/events/<id>/add-seats: add seats to an event (admin only)."""
+
+    permission_classes = [permissions.IsAdminUser]
+
+    def post(self, request, pk):
+        body = AddSeatsSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+
+        event = add_seats(pk, body.validated_data["seats"])
+
+        return Response(EventSerializer(event).data)

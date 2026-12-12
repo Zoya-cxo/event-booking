@@ -40,6 +40,37 @@ def book_event(user, event_id, tickets):
         )
 
 
+def cancel_booking(user, booking_id):
+    """Cancel the user's own booking and give its seats back, once.
+
+    The booking row is locked first, so two cancel requests for the same
+    booking run one after the other: the second one sees "cancelled" and
+    gets a 409 instead of returning the seats a second time. Someone
+    else's booking is reported as not found, so it does not confirm that
+    the booking exists.
+    """
+    with transaction.atomic():
+        booking = (
+            Booking.objects.select_for_update(of=("self",))
+            .select_related("event")
+            .filter(pk=booking_id, user=user)
+            .first()
+        )
+        if booking is None:
+            raise NotFound("Booking not found.")
+        if booking.status == Booking.Status.CANCELLED:
+            raise Conflict("This booking is already cancelled.")
+        if booking.event.starts_at <= timezone.now():
+            raise Conflict("This event has already started.")
+
+        Event.objects.filter(pk=booking.event_id).update(
+            seats_available=F("seats_available") + booking.tickets
+        )
+        booking.status = Booking.Status.CANCELLED
+        booking.save(update_fields=["status"])
+        return booking
+
+
 def _why_booking_failed(event_id):
     """Pick the error for a failed seat update: 404, started, or too few seats."""
     event = Event.objects.filter(pk=event_id).first()
