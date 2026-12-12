@@ -11,6 +11,8 @@ Notes on the choices I made and what happens where the assignment doesn't say.
 
 **Login by email with SimpleJWT.** I didn't want to write token signing myself. I'll make the custom user model before the first migration because it's hard to change after that.
 
+**Emails are cleaned on save.** I strip and lowercase emails on `save()` so `Alice@x.com` and `alice@x.com` do not become separate accounts. Putting this in `save()` covers normal model writes in one place. `bulk_create()` and `QuerySet.update()` skip `save()`, and I have not added a database-level case-insensitive constraint.
+
 **Admins.** An admin is a user with `is_staff`. Registration ignores that field, and admins are made with a management command. I'll write a test that sends `is_staff: true` when registering and checks the new user is not an admin.
 
 ## Booking rules
