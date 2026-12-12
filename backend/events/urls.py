@@ -1,0 +1,9 @@
+"""URL routes for events. No trailing slash, to match the assignment."""
+
+from django.urls import path
+
+from .views import EventCreateView
+
+urlpatterns = [
+    path("events", EventCreateView.as_view(), name="event-create"),
+]
