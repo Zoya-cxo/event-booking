@@ -38,10 +38,10 @@ export default function App() {
 
   return (
     <main className="min-h-screen bg-slate-950 p-6 text-white">
-      <header className="flex items-center justify-between">
+      <header className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-bold tracking-tight">Event Booking</h1>
         {user && (
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             {user.is_staff && (
               <button
                 type="button"
