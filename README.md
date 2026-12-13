@@ -134,7 +134,6 @@ backend/
 frontend/src/ App, AuthForm, EventList, EventSearchForm, MyBookings, AdminPanel,
                EventForm, api.js (API client), and a Vitest test beside each part
 docs/ DECISIONS.md, screenshots, test reports
-prompts/ my AI chat history (see "My AI Usage")
 ```
 
 
@@ -173,7 +172,7 @@ The history follows red then green. A `test:` commit adds failing tests, and the
 
 ## My AI Usage
 
-**Tool:** Claude (claude.ai chat). I used no other AI tool. Every commit where Claude helped carries a `Co-authored-by: Claude` trailer, and the complete chat history is in [prompts/](prompts/).
+**Tool:** Claude (claude.ai chat). I used no other AI tool. Every commit where Claude helped carries a `Co-authored-by: Claude` trailer.
 
 **How I used it:** I worked with Claude as a mentor. It proposed each step, and I ran every command, read the output and made the commits myself. In practice:
 
