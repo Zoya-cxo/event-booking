@@ -40,3 +40,10 @@ Notes on the choices I made and what happens where the assignment doesn't say.
 **Event codes** are trimmed and uppercased before saving, so `abc-1` and `ABC-1` count as the same. A duplicate is 409, and keeping an event's own code on update is fine.
 
 **`GET /api/auth/me`** exists so the app knows who is logged in after a page reload and can show admin controls. The server still checks admin rights on every request.
+
+## Access token lifetime
+
+Access tokens last 8 hours because the frontend does not refresh them.
+The trade-off: a stolen token stays usable for up to 8 hours, and logging
+out only removes it from the browser. With more time I would use short
+access tokens with refresh and revocation.

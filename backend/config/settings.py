@@ -1,6 +1,7 @@
 """Django settings. Secrets and database config come from environment variables."""
 
 import os
+from datetime import timedelta
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -89,3 +90,6 @@ REST_FRAMEWORK = {
         "rest_framework.permissions.IsAuthenticated",
     ],
 }
+
+# The frontend has no token refresh, so an access token has to outlast a session.
+SIMPLE_JWT = {"ACCESS_TOKEN_LIFETIME": timedelta(hours=8)}
