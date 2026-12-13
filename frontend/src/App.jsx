@@ -2,10 +2,14 @@ import { useEffect, useState } from 'react'
 import { request } from './api.js'
 import AuthForm from './AuthForm.jsx'
 import EventList from './EventList.jsx'
+import MyBookings from './MyBookings.jsx'
 
 export default function App() {
   const [token, setToken] = useState(() => localStorage.getItem('token'))
   const [user, setUser] = useState(null)
+  // Bumped after a booking or a cancellation so both lists reload.
+  const [changes, setChanges] = useState(0)
+  const reload = () => setChanges((n) => n + 1)
 
   function logIn(newToken) {
     localStorage.setItem('token', newToken)
@@ -44,7 +48,12 @@ export default function App() {
       </header>
       {!token && <AuthForm onLoggedIn={logIn} />}
       {token && !user && <p className="mt-16 text-center">Loading…</p>}
-      {user && <EventList token={token} />}
+      {user && (
+        <>
+          <EventList token={token} refresh={changes} onChange={reload} />
+          <MyBookings token={token} refresh={changes} onChange={reload} />
+        </>
+      )}
     </main>
   )
 }

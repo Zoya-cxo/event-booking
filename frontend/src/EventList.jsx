@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { request } from './api.js'
-
-const rupees = (paise) => `₹${(paise / 100).toFixed(2)}`
+import { dateTime, rupees } from './format.js'
 
 function EventCard({ event, onBook }) {
   const [tickets, setTickets] = useState('1')
@@ -22,7 +21,7 @@ function EventCard({ event, onBook }) {
       <p>
         {event.venue} · {event.category}
       </p>
-      <p>{new Date(event.starts_at).toLocaleString('en-IN')}</p>
+      <p>{dateTime(event.starts_at)}</p>
       <p>{rupees(event.price_paise)}</p>
       <p>{soldOut ? 'Sold out' : `${event.seats_available} seats left`}</p>
       <form onSubmit={handleSubmit} className="mt-3 flex items-end gap-3">
@@ -50,7 +49,7 @@ function EventCard({ event, onBook }) {
   )
 }
 
-export default function EventList({ token }) {
+export default function EventList({ token, refresh = 0, onChange = () => {} }) {
   const [events, setEvents] = useState(null)
   const [version, setVersion] = useState(0)
   const [message, setMessage] = useState('')
@@ -64,7 +63,7 @@ export default function EventList({ token }) {
     return () => {
       ignore = true
     }
-  }, [token, version])
+  }, [token, version, refresh])
 
   async function book(event, tickets) {
     setMessage('')
@@ -77,6 +76,7 @@ export default function EventList({ token }) {
     }
     // Reload either way: a failed booking can mean the seat count is out of date.
     setVersion((v) => v + 1)
+    onChange()
   }
 
   return (
