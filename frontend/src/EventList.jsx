@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { request } from './api.js'
+import EventSearchForm from './EventSearchForm.jsx'
 import { dateTime, rupees } from './format.js'
+import { toQuery } from './searchQuery.js'
 
 function EventCard({ event, onBook }) {
   const [tickets, setTickets] = useState('1')
@@ -52,18 +54,27 @@ function EventCard({ event, onBook }) {
 export default function EventList({ token, refresh = 0, onChange = () => {} }) {
   const [events, setEvents] = useState(null)
   const [version, setVersion] = useState(0)
+  // Query string of the active search. Empty means "all upcoming events".
+  const [query, setQuery] = useState('')
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
 
   useEffect(() => {
     let ignore = false
-    request('/events', { token })
+    const path = query ? `/events/search?${query}` : '/events'
+    request(path, { token })
       .then((data) => !ignore && setEvents(data))
       .catch((err) => !ignore && setError(err.message))
     return () => {
       ignore = true
     }
-  }, [token, version, refresh])
+  }, [token, version, refresh, query])
+
+  function changeQuery(next) {
+    setMessage('')
+    setError('')
+    setQuery(next)
+  }
 
   async function book(event, tickets) {
     setMessage('')
@@ -75,12 +86,14 @@ export default function EventList({ token, refresh = 0, onChange = () => {} }) {
       setError(err.message)
     }
     // Reload either way: a failed booking can mean the seat count is out of date.
+    // The active search stays, because query is state of its own.
     setVersion((v) => v + 1)
     onChange()
   }
 
   return (
     <section className="mx-auto mt-8 max-w-3xl space-y-4">
+      <EventSearchForm onSearch={(values) => changeQuery(toQuery(values))} onClear={() => changeQuery('')} />
       {message && (
         <p role="status" className="text-green-400">
           {message}
@@ -92,7 +105,9 @@ export default function EventList({ token, refresh = 0, onChange = () => {} }) {
         </p>
       )}
       {!events && !error && <p>Loading events…</p>}
-      {events?.length === 0 && <p>No upcoming events.</p>}
+      {events?.length === 0 && (
+        <p>{query ? 'No events match your search.' : 'No upcoming events.'}</p>
+      )}
       <ul className="space-y-4">
         {events?.map((event) => (
           <EventCard key={event.id} event={event} onBook={book} />
