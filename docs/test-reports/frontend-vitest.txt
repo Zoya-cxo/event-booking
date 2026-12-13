@@ -1,0 +1,56 @@
+
+ RUN  v4.1.12 <repo>/frontend
+
+ ✓ src/api.test.js > request > calls the API path and returns the parsed body 7ms
+ ✓ src/api.test.js > request > sends a body as JSON 0ms
+ ✓ src/api.test.js > request > sends the token as a Bearer header 0ms
+ ✓ src/api.test.js > request > returns null when there is no content 0ms
+ ✓ src/api.test.js > request > throws the status and detail message of an error 1ms
+ ✓ src/api.test.js > request > names the fields in a validation error 1ms
+ ✓ src/api.test.js > request > copes with an error that is not JSON 0ms
+ ✓ src/App.test.jsx > authentication > asks a visitor to log in 85ms
+ ✓ src/AdminAccess.test.jsx > admin access > shows staff an Admin button 116ms
+ ✓ src/AdminAccess.test.jsx > admin access > does not show a regular user an Admin button 16ms
+ ✓ src/AdminAccess.test.jsx > admin access > switches between the admin screen and the events 80ms
+ ✓ src/EventList.test.jsx > EventList > shows each event with its venue, price and seats 142ms
+ ✓ src/EventList.test.jsx > EventList > books the chosen number of tickets and refreshes the seats 86ms
+ ✓ src/MyBookings.test.jsx > MyBookings > shows each booking with its event, tickets and total 132ms
+ ✓ src/MyBookings.test.jsx > MyBookings > cancels a booking and reloads the list 35ms
+ ✓ src/MyBookings.test.jsx > MyBookings > shows why a cancellation failed 35ms
+ ✓ src/MyBookings.test.jsx > MyBookings > offers no Cancel for a cancelled booking 8ms
+ ✓ src/MyBookings.test.jsx > MyBookings > offers no Cancel once the event has started 10ms
+ ✓ src/MyBookings.test.jsx > MyBookings > says when there are no bookings 4ms
+ ✓ src/MyBookings.test.jsx > MyBookings > shows why the bookings could not be loaded 5ms
+ ✓ src/MyBookings.test.jsx > MyBookings > keeps the event seats and the bookings in step in the app 69ms
+ ✓ src/EventList.test.jsx > EventList > shows why a booking failed 49ms
+ ✓ src/EventList.test.jsx > EventList > cannot book a sold out event 14ms
+ ✓ src/EventList.test.jsx > EventList > cannot book an event that has started 17ms
+ ✓ src/EventList.test.jsx > EventList > says when there are no upcoming events 7ms
+ ✓ src/EventList.test.jsx > EventList > shows why the events could not be loaded 7ms
+ ✓ src/App.test.jsx > authentication > logs in and remembers the token 144ms
+ ✓ src/App.test.jsx > authentication > shows why a login failed 94ms
+ ✓ src/EventSearch.test.jsx > EventList search > sends only the filled filters, with prices in paise 250ms
+ ✓ src/EventSearch.test.jsx > EventList search > searches by venue and date range 57ms
+ ✓ src/EventSearch.test.jsx > EventList search > says when nothing matches 41ms
+ ✓ src/App.test.jsx > authentication > registers and then logs in 89ms
+ ✓ src/App.test.jsx > authentication > stays logged in after a reload 4ms
+ ✓ src/App.test.jsx > authentication > drops a token the server rejects 7ms
+ ✓ src/App.test.jsx > authentication > logs out 16ms
+ ✓ src/AdminPanel.test.jsx > AdminPanel > creates an event, with the price in paise 400ms
+ ✓ src/EventSearch.test.jsx > EventList search > clears the filters and shows all events again 54ms
+ ✓ src/EventSearch.test.jsx > EventList search > shows why a search failed 37ms
+ ✓ src/EventSearch.test.jsx > EventList search > keeps the filter when the list reloads after a booking 48ms
+ ✓ src/AdminPanel.test.jsx > AdminPanel > shows why creating an event failed 159ms
+ ✓ src/AdminPanel.test.jsx > AdminPanel > adds seats to an event 32ms
+ ✓ src/AdminPanel.test.jsx > AdminPanel > shows why adding seats failed 33ms
+ ✓ src/AdminPanel.test.jsx > AdminPanel > edits an event without sending seats 42ms
+ ✓ src/AdminPanel.test.jsx > AdminPanel > shows why an update failed and keeps the form open 34ms
+ ✓ src/AdminPanel.test.jsx > AdminPanel > deletes an event after the admin confirms 17ms
+ ✓ src/AdminPanel.test.jsx > AdminPanel > does not delete when the admin says no 15ms
+ ✓ src/AdminPanel.test.jsx > AdminPanel > shows why a delete failed 17ms
+
+ Test Files  7 passed (7)
+      Tests  47 passed (47)
+   Start at  15:27:54
+   Duration  2.15s (transform 416ms, setup 1.92s, import 1.30s, tests 2.53s, environment 5.21s)
+

@@ -1,0 +1,208 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0 -- <repo>/backend/.venv/bin/python3.14
+cachedir: .pytest_cache
+django: version: 6.1.4, settings: config.settings (from ini)
+rootdir: <repo>/backend
+configfile: pytest.ini
+plugins: Faker-40.69.0, cov-7.1.0, django-4.14.0
+collecting ... collected 130 items
+
+accounts/tests/test_create_admin.py::test_creates_a_new_admin PASSED     [  0%]
+accounts/tests/test_create_admin.py::test_cleans_the_email_like_every_other_path PASSED [  1%]
+accounts/tests/test_create_admin.py::test_promotes_an_existing_user_without_changing_their_password PASSED [  2%]
+accounts/tests/test_create_admin.py::test_requires_a_password_for_a_new_admin PASSED [  3%]
+accounts/tests/test_create_admin.py::test_rejects_a_weak_password PASSED [  3%]
+accounts/tests/test_create_admin.py::test_rejects_an_invalid_email PASSED [  4%]
+accounts/tests/test_create_admin.py::test_requires_an_email PASSED       [  5%]
+accounts/tests/test_login.py::test_login_returns_access_and_refresh_tokens PASSED [  6%]
+accounts/tests/test_login.py::test_login_ignores_email_case_and_stray_spaces[upper-case] PASSED [  6%]
+accounts/tests/test_login.py::test_login_ignores_email_case_and_stray_spaces[stray-spaces] PASSED [  7%]
+accounts/tests/test_login.py::test_login_ignores_email_case_and_stray_spaces[both] PASSED [  8%]
+accounts/tests/test_login.py::test_login_rejects_a_wrong_password PASSED [  9%]
+accounts/tests/test_login.py::test_login_rejects_an_unknown_email PASSED [ 10%]
+accounts/tests/test_login.py::test_login_error_does_not_reveal_whether_the_email_exists PASSED [ 10%]
+accounts/tests/test_login.py::test_login_rejects_an_inactive_user PASSED [ 11%]
+accounts/tests/test_login.py::test_login_rejects_missing_fields[no-email] PASSED [ 12%]
+accounts/tests/test_login.py::test_login_rejects_missing_fields[no-password] PASSED [ 13%]
+accounts/tests/test_login.py::test_login_rejects_missing_fields[empty] PASSED [ 13%]
+accounts/tests/test_me.py::test_me_returns_the_logged_in_users_details PASSED [ 14%]
+accounts/tests/test_me.py::test_me_shows_that_an_admin_is_staff PASSED   [ 15%]
+accounts/tests/test_me.py::test_me_requires_a_token PASSED               [ 16%]
+accounts/tests/test_me.py::test_me_rejects_a_garbage_token PASSED        [ 16%]
+accounts/tests/test_me.py::test_me_rejects_a_refresh_token_used_as_an_access_token PASSED [ 17%]
+accounts/tests/test_me.py::test_me_rejects_a_token_of_a_deactivated_user PASSED [ 18%]
+accounts/tests/test_register.py::test_register_creates_a_user_and_hides_the_password PASSED [ 19%]
+accounts/tests/test_register.py::test_register_ignores_admin_flags PASSED [ 20%]
+accounts/tests/test_register.py::test_register_rejects_a_duplicate_email_ignoring_case PASSED [ 20%]
+accounts/tests/test_register.py::test_register_rejects_bad_input[no-email] PASSED [ 21%]
+accounts/tests/test_register.py::test_register_rejects_bad_input[bad-email] PASSED [ 22%]
+accounts/tests/test_register.py::test_register_rejects_bad_input[no-password] PASSED [ 23%]
+accounts/tests/test_register.py::test_register_rejects_bad_input[short-password] PASSED [ 23%]
+accounts/tests/test_register.py::test_register_rejects_bad_input[numeric-password] PASSED [ 24%]
+accounts/tests/test_token_lifetime.py::test_access_token_lasts_eight_hours PASSED [ 25%]
+accounts/tests/test_user_model.py::test_project_uses_the_accounts_user_model PASSED [ 26%]
+accounts/tests/test_user_model.py::test_email_is_the_username_field PASSED [ 26%]
+accounts/tests/test_user_model.py::test_create_user_normalises_email_and_hashes_password PASSED [ 27%]
+accounts/tests/test_user_model.py::test_create_user_makes_a_regular_active_user PASSED [ 28%]
+accounts/tests/test_user_model.py::test_create_user_requires_an_email PASSED [ 29%]
+accounts/tests/test_user_model.py::test_emails_are_unique_ignoring_case PASSED [ 30%]
+accounts/tests/test_user_model.py::test_create_superuser_sets_the_admin_flags PASSED [ 30%]
+accounts/tests/test_user_model.py::test_email_is_normalised_on_direct_save PASSED [ 31%]
+bookings/tests/test_book.py::test_booking_is_confirmed_and_takes_the_seats PASSED [ 32%]
+bookings/tests/test_book.py::test_total_keeps_the_price_at_booking_time PASSED [ 33%]
+bookings/tests/test_book.py::test_all_remaining_seats_can_be_booked PASSED [ 33%]
+bookings/tests/test_book.py::test_a_second_booking_that_no_longer_fits_is_409 PASSED [ 34%]
+bookings/tests/test_book.py::test_a_sold_out_event_is_409 PASSED         [ 35%]
+bookings/tests/test_book.py::test_more_tickets_than_seats_is_409_and_changes_nothing PASSED [ 36%]
+bookings/tests/test_book.py::test_bad_ticket_counts_are_400_and_change_nothing[zero] PASSED [ 36%]
+bookings/tests/test_book.py::test_bad_ticket_counts_are_400_and_change_nothing[negative] PASSED [ 37%]
+bookings/tests/test_book.py::test_bad_ticket_counts_are_400_and_change_nothing[fraction] PASSED [ 38%]
+bookings/tests/test_book.py::test_bad_ticket_counts_are_400_and_change_nothing[text] PASSED [ 39%]
+bookings/tests/test_book.py::test_bad_ticket_counts_are_400_and_change_nothing[null] PASSED [ 40%]
+bookings/tests/test_book.py::test_tickets_is_required PASSED             [ 40%]
+bookings/tests/test_book.py::test_an_event_that_has_started_is_409 PASSED [ 41%]
+bookings/tests/test_book.py::test_an_unknown_event_is_404 PASSED         [ 42%]
+bookings/tests/test_book.py::test_booking_requires_login PASSED          [ 43%]
+bookings/tests/test_cancel.py::test_owner_cancels_and_the_seats_come_back PASSED [ 43%]
+bookings/tests/test_cancel.py::test_cancelling_twice_is_409_and_the_seats_return_only_once PASSED [ 44%]
+bookings/tests/test_cancel.py::test_cancelling_after_the_event_started_is_409 PASSED [ 45%]
+bookings/tests/test_cancel.py::test_someone_elses_booking_is_404_and_stays_confirmed PASSED [ 46%]
+bookings/tests/test_cancel.py::test_an_admin_cannot_cancel_another_users_booking PASSED [ 46%]
+bookings/tests/test_cancel.py::test_an_unknown_booking_is_404 PASSED     [ 47%]
+bookings/tests/test_cancel.py::test_cancelling_requires_login PASSED     [ 48%]
+bookings/tests/test_delete_event_with_bookings.py::test_deleting_an_event_with_a_booking_is_409[confirmed] PASSED [ 49%]
+bookings/tests/test_delete_event_with_bookings.py::test_deleting_an_event_with_a_booking_is_409[cancelled] PASSED [ 50%]
+bookings/tests/test_my_bookings.py::test_lists_only_my_bookings_newest_first_including_cancelled PASSED [ 50%]
+bookings/tests/test_my_bookings.py::test_each_booking_shows_what_the_page_needs PASSED [ 51%]
+bookings/tests/test_my_bookings.py::test_no_bookings_is_an_empty_list PASSED [ 52%]
+bookings/tests/test_my_bookings.py::test_listing_requires_login PASSED   [ 53%]
+config/test_db.py::test_database_connection_works PASSED                 [ 53%]
+events/tests/test_add_seats.py::test_admin_adds_seats PASSED             [ 54%]
+events/tests/test_add_seats.py::test_bad_seat_counts_are_400_and_change_nothing[zero] PASSED [ 55%]
+events/tests/test_add_seats.py::test_bad_seat_counts_are_400_and_change_nothing[negative] PASSED [ 56%]
+events/tests/test_add_seats.py::test_bad_seat_counts_are_400_and_change_nothing[fraction] PASSED [ 56%]
+events/tests/test_add_seats.py::test_bad_seat_counts_are_400_and_change_nothing[text] PASSED [ 57%]
+events/tests/test_add_seats.py::test_bad_seat_counts_are_400_and_change_nothing[null] PASSED [ 58%]
+events/tests/test_add_seats.py::test_bad_seat_counts_are_400_and_change_nothing[huge] PASSED [ 59%]
+events/tests/test_add_seats.py::test_seats_is_required PASSED            [ 60%]
+events/tests/test_add_seats.py::test_an_unknown_event_is_404 PASSED      [ 60%]
+events/tests/test_add_seats.py::test_regular_user_cannot_add_seats PASSED [ 61%]
+events/tests/test_add_seats.py::test_adding_seats_requires_login PASSED  [ 62%]
+events/tests/test_create_event.py::test_admin_creates_an_event PASSED    [ 63%]
+events/tests/test_create_event.py::test_regular_user_cannot_create_an_event PASSED [ 63%]
+events/tests/test_create_event.py::test_creating_an_event_requires_login PASSED [ 64%]
+events/tests/test_create_event.py::test_code_is_trimmed_and_uppercased PASSED [ 65%]
+events/tests/test_create_event.py::test_duplicate_code_in_another_case_is_rejected PASSED [ 66%]
+events/tests/test_create_event.py::test_every_field_is_required[name] PASSED [ 66%]
+events/tests/test_create_event.py::test_every_field_is_required[code] PASSED [ 67%]
+events/tests/test_create_event.py::test_every_field_is_required[venue] PASSED [ 68%]
+events/tests/test_create_event.py::test_every_field_is_required[category] PASSED [ 69%]
+events/tests/test_create_event.py::test_every_field_is_required[starts_at] PASSED [ 70%]
+events/tests/test_create_event.py::test_every_field_is_required[price_paise] PASSED [ 70%]
+events/tests/test_create_event.py::test_every_field_is_required[seats_available] PASSED [ 71%]
+events/tests/test_create_event.py::test_bad_numbers_are_rejected[price_paise--1] PASSED [ 72%]
+events/tests/test_create_event.py::test_bad_numbers_are_rejected[seats_available--1] PASSED [ 73%]
+events/tests/test_create_event.py::test_bad_numbers_are_rejected[seats_available-1.5] PASSED [ 73%]
+events/tests/test_modify_event.py::test_admin_updates_an_event PASSED    [ 74%]
+events/tests/test_modify_event.py::test_update_ignores_the_seats_field PASSED [ 75%]
+events/tests/test_modify_event.py::test_update_can_keep_the_events_own_code PASSED [ 76%]
+events/tests/test_modify_event.py::test_update_to_another_events_code_is_409 PASSED [ 76%]
+events/tests/test_modify_event.py::test_update_with_a_missing_field_is_400 PASSED [ 77%]
+events/tests/test_modify_event.py::test_regular_user_cannot_update PASSED [ 78%]
+events/tests/test_modify_event.py::test_update_requires_login PASSED     [ 79%]
+events/tests/test_modify_event.py::test_update_of_an_unknown_event_is_404 PASSED [ 80%]
+events/tests/test_modify_event.py::test_admin_deletes_an_event PASSED    [ 80%]
+events/tests/test_modify_event.py::test_regular_user_cannot_delete PASSED [ 81%]
+events/tests/test_modify_event.py::test_delete_requires_login PASSED     [ 82%]
+events/tests/test_modify_event.py::test_delete_of_an_unknown_event_is_404 PASSED [ 83%]
+events/tests/test_read_events.py::test_list_requires_login PASSED        [ 83%]
+events/tests/test_read_events.py::test_list_shows_upcoming_events_soonest_first PASSED [ 84%]
+events/tests/test_read_events.py::test_list_hides_events_that_have_started PASSED [ 85%]
+events/tests/test_read_events.py::test_list_still_shows_a_sold_out_event PASSED [ 86%]
+events/tests/test_read_events.py::test_detail_returns_one_event PASSED   [ 86%]
+events/tests/test_read_events.py::test_detail_of_an_unknown_event_is_404 PASSED [ 87%]
+events/tests/test_read_events.py::test_detail_requires_login PASSED      [ 88%]
+events/tests/test_search_events.py::test_search_requires_login PASSED    [ 89%]
+events/tests/test_search_events.py::test_no_filters_returns_upcoming_events_soonest_first PASSED [ 90%]
+events/tests/test_search_events.py::test_name_matches_part_of_the_name_ignoring_case PASSED [ 90%]
+events/tests/test_search_events.py::test_venue_matches_part_of_the_venue_ignoring_case PASSED [ 91%]
+events/tests/test_search_events.py::test_category_matches_ignoring_case PASSED [ 92%]
+events/tests/test_search_events.py::test_price_range_is_inclusive PASSED [ 93%]
+events/tests/test_search_events.py::test_date_range_is_inclusive_of_the_whole_day PASSED [ 93%]
+events/tests/test_search_events.py::test_filters_combine PASSED          [ 94%]
+events/tests/test_search_events.py::test_no_match_is_an_empty_list PASSED [ 95%]
+events/tests/test_search_events.py::test_bad_filter_values_are_400[min-price] PASSED [ 96%]
+events/tests/test_search_events.py::test_bad_filter_values_are_400[max-price] PASSED [ 96%]
+events/tests/test_search_events.py::test_bad_filter_values_are_400[date-from] PASSED [ 97%]
+events/tests/test_search_events.py::test_bad_filter_values_are_400[date-to] PASSED [ 98%]
+bookings/tests/test_concurrency.py::test_only_one_of_five_people_gets_the_last_seat PASSED [ 99%]
+bookings/tests/test_concurrency.py::test_eight_people_for_three_seats_book_exactly_three PASSED [100%]
+
+=============================== warnings summary ===============================
+accounts/tests/test_login.py::test_login_returns_access_and_refresh_tokens
+accounts/tests/test_login.py::test_login_ignores_email_case_and_stray_spaces[upper-case]
+accounts/tests/test_login.py::test_login_ignores_email_case_and_stray_spaces[stray-spaces]
+accounts/tests/test_login.py::test_login_ignores_email_case_and_stray_spaces[both]
+accounts/tests/test_me.py::test_me_returns_the_logged_in_users_details
+accounts/tests/test_me.py::test_me_shows_that_an_admin_is_staff
+accounts/tests/test_me.py::test_me_rejects_a_refresh_token_used_as_an_access_token
+accounts/tests/test_me.py::test_me_rejects_a_token_of_a_deactivated_user
+accounts/tests/test_token_lifetime.py::test_access_token_lasts_eight_hours
+  <repo>/backend/.venv/lib/python3.14/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 21 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+accounts/tests/test_me.py::test_me_returns_the_logged_in_users_details
+accounts/tests/test_me.py::test_me_shows_that_an_admin_is_staff
+accounts/tests/test_me.py::test_me_rejects_a_refresh_token_used_as_an_access_token
+accounts/tests/test_me.py::test_me_rejects_a_token_of_a_deactivated_user
+accounts/tests/test_token_lifetime.py::test_access_token_lasts_eight_hours
+  <repo>/backend/.venv/lib/python3.14/site-packages/jwt/api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 21 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.14.2-final-0 _______________
+
+Name                                           Stmts   Miss  Cover   Missing
+----------------------------------------------------------------------------
+accounts/__init__.py                               0      0   100%
+accounts/admin.py                                  1      0   100%
+accounts/apps.py                                   3      0   100%
+accounts/management/__init__.py                    0      0   100%
+accounts/management/commands/__init__.py           0      0   100%
+accounts/management/commands/create_admin.py      39      0   100%
+accounts/models.py                                25      0   100%
+accounts/serializers.py                           27      0   100%
+accounts/tests/__init__.py                         0      0   100%
+accounts/urls.py                                   3      0   100%
+accounts/views.py                                 16      0   100%
+bookings/__init__.py                               0      0   100%
+bookings/admin.py                                  1      0   100%
+bookings/apps.py                                   3      0   100%
+bookings/models.py                                13      0   100%
+bookings/serializers.py                           15      0   100%
+bookings/services.py                              34      0   100%
+bookings/tests/__init__.py                         0      0   100%
+bookings/tests/helpers.py                         10      0   100%
+bookings/urls.py                                   3      0   100%
+bookings/views.py                                 20      0   100%
+config/__init__.py                                 0      0   100%
+config/asgi.py                                     4      4     0%   10-16
+config/exceptions.py                               6      0   100%
+config/settings.py                                23      0   100%
+config/urls.py                                     3      0   100%
+config/wsgi.py                                     4      4     0%   10-16
+events/__init__.py                                 0      0   100%
+events/admin.py                                    1      0   100%
+events/apps.py                                     3      0   100%
+events/filters.py                                 21      0   100%
+events/models.py                                   9      0   100%
+events/permissions.py                              7      0   100%
+events/serializers.py                             24      0   100%
+events/services.py                                 8      0   100%
+events/tests/__init__.py                           0      0   100%
+events/urls.py                                     3      0   100%
+events/views.py                                   40      0   100%
+----------------------------------------------------------------------------
+TOTAL                                            369      8    98%
+====================== 130 passed, 14 warnings in 23.85s =======================
