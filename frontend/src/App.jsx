@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { request } from './api.js'
 import AuthForm from './AuthForm.jsx'
+import EventList from './EventList.jsx'
 
 export default function App() {
   const [token, setToken] = useState(() => localStorage.getItem('token'))
@@ -43,6 +44,7 @@ export default function App() {
       </header>
       {!token && <AuthForm onLoggedIn={logIn} />}
       {token && !user && <p className="mt-16 text-center">Loading…</p>}
+      {user && <EventList token={token} />}
     </main>
   )
 }
