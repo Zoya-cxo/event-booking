@@ -1,7 +1,48 @@
+import { useEffect, useState } from 'react'
+import { request } from './api.js'
+import AuthForm from './AuthForm.jsx'
+
 export default function App() {
+  const [token, setToken] = useState(() => localStorage.getItem('token'))
+  const [user, setUser] = useState(null)
+
+  function logIn(newToken) {
+    localStorage.setItem('token', newToken)
+    setToken(newToken)
+  }
+
+  function logOut() {
+    localStorage.removeItem('token')
+    setToken(null)
+    setUser(null)
+  }
+
+  useEffect(() => {
+    if (!token) return
+    let ignore = false
+    request('/auth/me', { token })
+      .then((me) => !ignore && setUser(me))
+      .catch(() => !ignore && logOut())
+    return () => {
+      ignore = true
+    }
+  }, [token])
+
   return (
-    <main className="min-h-screen bg-slate-950 text-white grid place-items-center">
-      <h1 className="text-4xl font-bold tracking-tight">Event Booking</h1>
+    <main className="min-h-screen bg-slate-950 p-6 text-white">
+      <header className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold tracking-tight">Event Booking</h1>
+        {user && (
+          <div className="flex items-center gap-4">
+            <span>{user.email}</span>
+            <button type="button" onClick={logOut} className="underline">
+              Log out
+            </button>
+          </div>
+        )}
+      </header>
+      {!token && <AuthForm onLoggedIn={logIn} />}
+      {token && !user && <p className="mt-16 text-center">Loading…</p>}
     </main>
   )
 }
