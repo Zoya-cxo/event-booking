@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import AdminPanel from './AdminPanel.jsx'
 import { request } from './api.js'
 import AuthForm from './AuthForm.jsx'
 import EventList from './EventList.jsx'
@@ -7,6 +8,7 @@ import MyBookings from './MyBookings.jsx'
 export default function App() {
   const [token, setToken] = useState(() => localStorage.getItem('token'))
   const [user, setUser] = useState(null)
+  const [view, setView] = useState('events')
   // Bumped after a booking or a cancellation so both lists reload.
   const [changes, setChanges] = useState(0)
   const reload = () => setChanges((n) => n + 1)
@@ -20,6 +22,7 @@ export default function App() {
     localStorage.removeItem('token')
     setToken(null)
     setUser(null)
+    setView('events')
   }
 
   useEffect(() => {
@@ -39,6 +42,15 @@ export default function App() {
         <h1 className="text-2xl font-bold tracking-tight">Event Booking</h1>
         {user && (
           <div className="flex items-center gap-4">
+            {user.is_staff && (
+              <button
+                type="button"
+                onClick={() => setView(view === 'admin' ? 'events' : 'admin')}
+                className="underline"
+              >
+                {view === 'admin' ? 'Events' : 'Admin'}
+              </button>
+            )}
             <span>{user.email}</span>
             <button type="button" onClick={logOut} className="underline">
               Log out
@@ -48,7 +60,8 @@ export default function App() {
       </header>
       {!token && <AuthForm onLoggedIn={logIn} />}
       {token && !user && <p className="mt-16 text-center">Loading…</p>}
-      {user && (
+      {user && view === 'admin' && <AdminPanel token={token} />}
+      {user && view === 'events' && (
         <>
           <EventList token={token} refresh={changes} onChange={reload} />
           <MyBookings token={token} refresh={changes} onChange={reload} />
